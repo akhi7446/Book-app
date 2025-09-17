@@ -1,0 +1,18 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Docker/Backend.Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Docker/Frontend.Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
